@@ -45,6 +45,8 @@ work. Source files and tooling configuration define actual behavior.
 
 ## Tracked Files Overview
 
+- `.versionrc.cjs`: selects sections for generated release notes.
+
 - `.github/workflows/docs.yml`: Zensical build and Pages deployment.
 - `.gitignore`: local dependency and environment exclusions.
 - `.husky/commit-msg`: commitlint hook.
@@ -125,15 +127,25 @@ work. Source files and tooling configuration define actual behavior.
 
 ## CI and Release
 
+- Release notes show Features, Bug Fixes, Performance Improvements, and
+  Documentation. Docs entries do not drive version bumps. Do not mislabel
+  commits to make them appear in the changelog.
 - `.github/workflows/docs.yml` deploys Pages on `main` and `master` pushes.
 - CI installs Zensical and runs `zensical build --clean`.
-- Use Conventional Commits with standalone, changelog-ready headers and
-  supplemental bodies. Select the type from the actual change impact.
+- Use Conventional Commits for every authored commit, including `docs:`.
+  Choose the type by impact. Use a scope when it clarifies the subject.
+- Write each subject as a standalone changelog and release-note entry.
+  Name the concrete outcome. For docs, say what readers can now do or
+  understand. Prefer `docs: explain how to verify an installation` over
+  `docs: update guide`. Keep motivation and details in the body.
+- Review the subject on its own before committing. Release notes may omit
+  the body and PR description. Use `!` for breaking changes and a
+  `BREAKING CHANGE:` footer for migration details.
 - Prefer amending small related corrections into the relevant current
   branch commit when explicitly authorized and history is unpublished;
   avoid unnecessary fixup or cleanup commits.
 - Never edit `CHANGELOG.md` manually; generated changelogs belong to
-  release tooling. No release filters are configured in this repository.
+  release tooling. See `.versionrc.cjs` for release filters.
 
 ## Conventions
 
